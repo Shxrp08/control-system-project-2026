@@ -1,19 +1,19 @@
-# control-system-project-2026
-2D Seesaw Ball Balancing System (PID Control)
+# Sistem Kendali PID pada Papan Penyeimbang Bola (2D / Jungkat-Jungkit)
 
-An embedded control systems and mechanics project that balances a rolling ball at a target setpoint along a **1-DOF pivoting beam (seesaw)** using a **PID controller**. Unlike an open 2D planar ball-plate system, motion is constrained to a single longitudinal axis with angular tilt actuation, making it a classic benchmark for nonlinear coupling, gravity torque, and sensor noise handling.
+Repositori proyek tugas besar mata kuliah **Sistem Kendali dan Mekanika** (CLO 3) untuk merancang, mengimplementasikan, dan mengevaluasi sistem penyeimbang bola berbasis *feedback loop* pada lintasan jungkat-jungkit (1-DOF *seesaw*), bukan bidang datar terbuka.
 
-## Overview
+## Anggota Kelompok
+- Elsya Nur Aulya (`101032400001`)
+- Tania Sani Priyono (`101032400201`)
+- Muhammad Fakhril Miqdad Sajidin (`101032400112`)
+- Hafizh Riziq Hirawan (`[NIM]`)
 
-- **Courses:** Control Systems & Mechanics
-- **Control Strategy:** Closed-loop PID control (optional inner/outer-loop cascade if beam angle is regulated separately)
-- **Actuation:** Rotational tilt of the seesaw beam (e.g., servo motor, stepper motor, or DC gear motor with encoder)
-- **Sensing:** Real-time ball position along the beam (e.g., ultrasonic sensor, ToF/LiDAR distance sensor, or IR/capacitive strip)
+## Gambaran Sistem & Arsitektur
+- **Mikrokontroler:** Arduino Nano[cite: 1]
+- **Sensor Jarak:** HC-SR04 (`TRIG` di `D2`, `ECHO` di `D3`)[cite: 1]
+- **Aktuator:** Motor servo (`D9`, rentang pulsa `600–2400 µs`, sudut kerja `30°–180°` dengan EMA filter `ALPHA = 0.35`)[cite: 1]
+- **Setpoint Acuan:** `20.0 cm` dari sensor (batas aman minimum `3.0 cm`)[cite: 1]
+- **Strategi Kendali:** Loop tertutup (*closed-loop*) dengan pendekatan PID (*trial-and-error* / pembanding Ziegler–Nichols). *Catatan: kode firmware saat ini masih menggunakan pemetaan proporsional terfilter EMA (`targetDeg` + `filteredServoDeg`) sehingga komponen I dan D penuh perlu ditambahkan agar selaras dengan bab PID di laporan.*
 
-## System Mechanics & Dynamics
-
-- **Constraints:** Pure rolling (no slip) assumption along the beam track; tilt angle $\theta$ governs gravitational acceleration along the beam.
-- **Key Challenges:**
-  - Coupling between beam tilt, ball acceleration, and actuator backlash/inertia
-  - Dead zones, friction, and surface imperfections on the track
-  - Measurement noise and latency affecting the derivative ($D$) term
+## Rumus Dasar PID
+$$u(t) = K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt}$$
