@@ -6,7 +6,7 @@ Repositori proyek tugas besar mata kuliah **Sistem Kendali dan Mekanika** (CLO 3
 - Elsya Nur Aulya (`101032400001`)
 - Tania Sani Priyono (`101032400201`)
 - Muhammad Fakhril Miqdad Sajidin (`101032400112`)
-- Hafizh Riziq Hirawan (`[NIM]`)
+- Hafizh Riziq Hirawan (`101032400166`)
 
 ## Gambaran Sistem & Arsitektur
 - **Mikrokontroler:** Arduino Nano[cite: 1]
